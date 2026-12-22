@@ -1,196 +1,230 @@
 # Pediatric Disease Risk Stratification System
 
-**Course:** AIC-301 Machine Learning Semester Design Project (CCP)  
-**Project:** Machine Learning-Based Pediatric Disease Risk Stratification System  
-**Implementation:** Python 3.11, scikit-learn, Streamlit, CPU-only
+An Explainable Machine Learning System for Pediatric Disease Prediction and High-Risk Disease Identification.
 
-> **Safety and scope:** This is an academic decision-support prototype trained on synthetic DDXPlus data. It is not a medical device, does not provide a diagnosis, and must not be used for patient care. Synthetic-data performance is not evidence of clinical validity.
+## Project Overview
 
-## 1. Assignment alignment
+The **Pediatric Disease Risk Stratification System** is a machine learning-based application designed to predict potential diseases in pediatric patients (age 0–12 years) using patient symptoms, medical evidence, age, and gender.
 
-The implementation addresses the assignment's stated requirements: pediatric age filtering (age ≤ 12), structured evidence preprocessing, derived features, multiple classical ML algorithms, hyperparameter tuning, 5-fold CV, confusion matrices, accuracy/precision/recall/F1, high-risk recall, CPU latency, feature importance, demographic analysis, and an interactive prediction interface.
+The system focuses on identifying high-risk pediatric diseases while providing fast predictions and interpretable results through a Streamlit web interface.
 
-The assignment's six explicitly named High-Risk pathologies are mapped to the binary High Risk group:
-- Pneumonia
-- Bronchiolitis
-- Croup
-- Whooping cough
-- Epiglottitis
-- Anaphylaxis
+**Project Objectives:**
+- Predict pediatric diseases using classical Machine Learning algorithms.
+- Identify potentially high-risk diseases.
+- Achieve high recall for high-risk disease detection.
+- Compare multiple ML models.
+- Evaluate model performance using 5-fold cross-validation.
+- Analyze feature importance and model explainability.
+- Evaluate age and gender-related prediction bias.
+- Provide a user-friendly Streamlit interface.
 
-All other pathologies are labelled **Not High-Risk**, not medically Low Risk. The assignment does not provide a validated low/moderate/high mapping for every other DDXPlus condition. A clinician-reviewed mapping would be required before using more granular severity labels.
+## Dataset
 
-## 2. Dataset and citation
+**Dataset:** DDXPlus
 
-DDXPlus is a synthetic dataset (approximately 1.3 million patients, 49 pathologies, 223 evidences) released under CC-BY. The official English release is linked from https://mila-iqia.github.io/ddxplus/ and hosted on Figshare. Downloading is a separate explicit step because the data files are large.
+The project uses pediatric patient records extracted from the DDXPlus dataset.
 
-Run:
-```powershell
-python -m src.data_download
+| Dataset | Original Records | Pediatric Records |
+|---|---:|---:|
+| Training | 1,025,602 | 132,757 |
+| Validation | 132,448 | 17,110 |
+| Testing | 134,529 | 17,366 |
+
+- Age restriction: 0–12 years.
+- Number of disease classes: 42.
+- Input features include age, gender, symptoms, and medical evidence.
+
+## High-Risk Diseases
+
+The system specifically evaluates the following high-risk conditions:
+
+1. Pneumonia
+2. Bronchiolitis
+3. Croup
+4. Whooping Cough
+5. Epiglottitis
+6. Anaphylaxis
+
+## Machine Learning Algorithms
+
+Four classical machine learning algorithms were explored:
+
+| Algorithm | Description |
+|---|---|
+| Logistic Regression | Linear classification model |
+| Decision Tree | Tree-based classification |
+| Random Forest | Ensemble learning algorithm |
+| Linear SVM | Classification using a linear decision boundary |
+
+### Feature Engineering
+
+Two feature strategies were evaluated:
+
+- **Baseline Features:** Age, gender, and medical evidence indicators.
+- **Engineered Features:** Baseline features with additional symptom counts, evidence counts, antecedent counts, and age bands.
+
+The models use a preprocessing and classification pipeline to reduce data leakage.
+
+## Model Evaluation Results
+
+The following are the recorded leakage-fixed evaluation results:
+
+| Model | Accuracy | High-Risk Recall | Latency |
+|---|---:|---:|---:|
+| Linear SVC (Engineered) | 99.84% | 100.00% | 2.176 ms |
+| Linear SVC (Baseline) | 99.83% | 99.96% | 1.8703 ms |
+| Decision Tree (Engineered) | 98.30% | 99.22% | 2.3544 ms |
+| Decision Tree (Baseline) | 98.02% | 98.82% | 1.8622 ms |
+
+*Results are from the recorded leakage-fixed evaluation. Latency represents the measured prediction latency.*
+
+## Results and Visualizations
+
+The following section displays the project's generated PNG graphs.
+
+Place your actual result images inside the `reports/leakage_fixed/figures/` directory using these filenames:
+
+### 1. Model Performance Comparison
+
+![Model Performance Comparison](reports/leakage_fixed/figures/model_comparison.png)
+
+### 2. Accuracy Comparison
+
+![Accuracy Comparison](reports/leakage_fixed/figures/accuracy_comparison.png)
+
+### 3. High-Risk Recall Comparison
+
+![High Risk Recall](reports/leakage_fixed/figures/high_risk_recall.png)
+
+### 4. Confusion Matrix
+
+![Confusion Matrix](reports/leakage_fixed/figures/confusion_matrix.png)
+
+### 5. Feature Importance
+
+![Feature Importance](reports/leakage_fixed/figures/feature_importance.png)
+
+### 6. Model Evaluation Dashboard
+
+![Model Evaluation Dashboard](reports/leakage_fixed/figures/evaluation_dashboard.png)
+
+*Note: These image paths are expected filenames. Replace them with the actual generated PNG filenames if your graphs use different names.*
+
+## Application Interface
+
+The project includes a Streamlit interface that allows users to:
+
+- Enter patient age and gender.
+- Select available medical evidence and symptoms.
+- Generate disease predictions.
+- View predicted pathology.
+- Review risk classification and confidence where supported.
+- Explore model analytics and evaluation results.
+
+### Application Screenshot
+
+![Streamlit Application](reports/leakage_fixed/figures/streamlit_dashboard.png)
+
+## Technologies Used
+
+- Python 3.11
+- Scikit-learn
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Streamlit
+- Joblib
+
+## Project Structure
+
+```text
+Pediatric_Disease_Risk_System/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+│
+├── src/
+│   ├── train.py
+│   └──
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+│
+├── reports/
+│   └── leakage_fixed/
+│       ├── figures/
+│       └── tables/
+│
+└── README.md
 ```
 
-The script obtains the English release files from the Figshare article API. Expected files:
-- `release_evidences.json`
-- `release_conditions.json`
-- `release_train_patients.zip`
-- `release_validate_patients.zip`
-- `release_test_patients.zip`
+## Installation and Execution
 
-If the upstream article changes, follow the official dataset page and update `ARTICLE_ID` in `src/data_download.py`. Do not substitute an unofficial dataset without documenting it.
+### 1. Clone Repository
 
-**Dataset paper:**  
-Abacha, A. B., et al. (2022). *A large-scale dataset for automatic differential diagnosis*. NeurIPS Datasets and Benchmarks. Cite the original paper and dataset release in your final report.  
-Official dataset: https://mila-iqia.github.io/ddxplus/  
-GitHub documentation: https://github.com/mila-iqia/ddxplus
+```bash
+git clone https://github.com/subhan-tanveerbu/Pediatric-Disease-Risk-System.git
+cd Pediatric-Disease-Risk-System
+```
 
-## 3. Windows setup (Python 3.11)
+### 2. Create Virtual Environment
 
-Open PowerShell in this folder:
+```bash
+python -m venv .venv
+```
+
+### 3. Activate Environment
+
+Windows PowerShell:
+
 ```powershell
-py -3.11 --version
-py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+```
+
+### 4. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
+### 5. Run Streamlit Application
 
-## 4. Run the experiment
-
-Download data first, then:
-```powershell
-python -m src.train
-```
-
-For a small pipeline smoke test (not final academic results):
-```powershell
-python -m src.train --max-train-rows 20000 --models LogisticRegression DecisionTree
-```
-A capped run is for debugging only. It must not be presented as the final experiment.
-
-Then generate reports:
-```powershell
-python -m src.evaluate_report
-python -m src.explainability
-```
-
-Launch interface:
-```powershell
+```bash
 streamlit run app.py
 ```
 
-Run unit tests:
-```powershell
-pytest -q
-```
+The application will open in your browser.
 
-## 5. Experimental protocol
+## Evaluation Criteria
 
-1. Use the official train/validation/test partitions.
-2. Filter each partition to AGE ≤ 12 before model development.
-3. Fit feature vocabulary, imputation, and scaling on training data only.
-4. Tune each estimator using stratified 5-fold CV on the training partition.
-5. Use validation results for model comparison and selection.
-6. Refit selected configurations on train + validation.
-7. Evaluate the held-out test partition once. Do not tune against test results.
-8. Report CV mean ± standard deviation, validation and test results separately.
-9. Measure CPU inference latency after a warm-up. Report hardware, sample count, and timing methodology.
+The project evaluates:
 
-The pipeline compares two feature strategies:
-- Baseline: age, sex, and observed evidence tokens.
-- Engineered: baseline plus evidence count, symptom count, antecedent count, and age-band feature.
+- Classification Accuracy
+- High-Risk Recall
+- Five-Fold Cross-Validation
+- Prediction Latency
+- Feature Importance
+- Age and Gender Bias
+- Model Performance Comparison
 
-The evidence count, symptom count, and antecedent count are derived from the evidence tokens. The antecedent classification comes from the released evidence metadata. The model vocabulary is learned only from the training data.
+## Important Disclaimer
 
-Class imbalance is addressed through estimator `class_weight` settings. Resampling is not applied by default, avoiding synthetic oversampling of high-dimensional evidence tokens. If resampling is later tested, it must occur inside each training fold only.
+This project is developed for academic and educational purposes. It is an experimental machine learning prototype and is not intended to replace professional medical diagnosis or clinical decision-making.
 
-## 6. Models and tuning
+## Author
 
-Four CPU-compatible classical models are implemented:
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- Linear SVM (`LinearSVC`)
+**Subhan Tanveer**
 
-Grid search uses 5-fold `StratifiedKFold` with fixed random seed 42. The primary tuning scorer is assignment-defined High-Risk recall. Accuracy and weighted F1 are also recorded. This choice prioritizes the assignment's high-risk sensitivity requirement; it can reduce precision or overall accuracy, which must be discussed.
+BS Artificial Intelligence  
+Bahria University Islamabad
 
-## 7. Metrics and interpretation
+GitHub: [subhan-tanveerbu](https://github.com/subhan-tanveerbu)
 
-Generated artefacts are written to:
-- `reports/tables/model_comparison.csv`
-- `reports/tables/cross_validation.csv`
-- `reports/tables/classification_report_*.csv`
-- `reports/tables/bias_*.csv`
-- `reports/tables/latency_*.csv`
-- `reports/tables/permutation_importance_*.csv`
-- `reports/figures/confusion_*.png`
+---
 
-No performance result is prefilled. The test-target flags are computed only after execution. A model meets the assignment's numerical constraints only if measured held-out test accuracy ≥ 0.85, High-Risk recall ≥ 0.92, and CPU latency ≤ 2,000 ms per patient.
-
-**Important implementation note:** `LinearSVC` does not produce calibrated class probabilities. The interface therefore does not display its decision score as confidence. For probability-based confidence, use a probability-capable estimator or add calibration using validation data without touching the test set.
-
-Permutation importance reports the change in High-Risk recall after permuting one feature at a time. It is global model reliance, not causality. For an individual prediction, the interface displays the exact selected evidence and output; do not claim these inputs are causal explanations. The interface also computes local evidence-ablation impacts: it removes each selected evidence token in turn and measures the change in the selected-class score. This is an approximate model-sensitivity explanation, not causality or clinical reasoning.
-
-## 8. Bias and ethics
-
-The evaluation script reports performance by sex and age bands 0–2, 3–5, 6–9, and 10–12. Inspect subgroup sizes and confidence intervals before interpreting gaps. The rubric asks that gaps greater than five percentage points be identified and mitigation be measured. This repository produces the subgroup metrics but does not automatically claim mitigation. If a gap is observed, test a justified method (e.g., reweighting) on training data, compare before/after subgroup metrics, and retain the untouched test set for final confirmation.
-
-Ethical concerns include synthetic-to-real distribution shift, under-representation of demographic subgroups, false reassurance, missed high-risk cases, over-reliance by junior staff, and the difference between model confidence and clinical certainty. Human clinical assessment remains essential.
-
-## 9. Known limitations to resolve during experiments
-
-- DDXPlus is synthetic; no PIMS records are included.
-- Filtering to age ≤ 12 changes class prevalence and may leave limited examples for some pathologies. The dataset audit must report this.
-- The assignment gives six high-risk examples but does not define a severity tier for all remaining diseases; therefore the implementation uses a binary risk mapping.
-- A predicted non-high-risk disease does not rule out a serious condition.
-- The initial UI asks users to select evidence items. For categorical/multi-choice evidence, a value is selected after the evidence is chosen. Review the evidence dependency metadata before using it as a clinical workflow.
-- Hyperparameter searches can be computationally expensive on the full pediatric dataset. Use the capped run only for debugging, then run full experiments for submission.
-- If a target is not achieved, document the result and investigate class support, errors, thresholds, and trade-offs. Never change the held-out test set to force a target.
-
-## 10. Report checklist
-
-Include:
-- Dataset source, licence, citation, and synthetic-data limitation.
-- Raw and pediatric row counts and class distribution per split.
-- Missing-value analysis and evidence parsing validation.
-- At least two engineered features and the feature-strategy comparison.
-- Class imbalance strategy and rationale.
-- Search grids, random seed, and 5-fold CV mean ± SD.
-- Validation and held-out test metrics for every model.
-- Confusion matrices and per-class error analysis.
-- High-Risk recall and support count.
-- CPU hardware and latency protocol.
-- Global feature importance and individual explanation examples.
-- Age/sex subgroup metrics, gap analysis, and measured mitigation if required.
-- Model selection rationale and limitations.
-- Similarity/originality and external citations according to course policy.
-
-## 11. Viva preparation
-
-Be ready to explain:
-1. Why the pediatric filter is applied before training.
-2. Why train/validation/test splits are kept separate.
-3. Why stratified 5-fold CV is used.
-4. Why High-Risk recall is prioritized during tuning.
-5. How class weights address imbalance.
-6. Why resampling must occur only within training folds.
-7. Why accuracy alone is insufficient.
-8. What a confusion matrix reveals about missed High-Risk cases.
-9. Why DDXPlus cannot establish clinical validity.
-10. Why model confidence is not the same as probability of safety.
-11. How subgroup performance gaps are calculated.
-12. Why CPU latency must be measured on the target hardware.
-
-## 12. Reproducibility
-
-- Fixed random seed: 42.
-- Python version: 3.11.
-- Preserve raw data and record its release/version.
-- Do not overwrite the original dataset.
-- Keep logs and generated CSVs/figures for the final report.
-- Record CPU model, RAM, OS, package versions, and experiment command.
+**Pediatric Disease Risk Stratification System | Machine Learning Semester Project**
