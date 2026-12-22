@@ -1,0 +1,46 @@
+,precision,recall,f1-score,support
+Acute dystonic reactions,1.0,1.0,1.0,531.0
+Acute laryngitis,0.9981024667931688,0.9962121212121212,0.9971563981042654,528.0
+Acute otitis media,1.0,1.0,1.0,564.0
+Acute rhinosinusitis,0.9572192513368984,0.8403755868544601,0.895,213.0
+Allergic sinusitis,1.0,1.0,1.0,387.0
+Anaphylaxis,1.0,1.0,1.0,625.0
+Anemia,1.0,1.0,1.0,1123.0
+Atrial fibrillation,1.0,1.0,1.0,470.0
+Boerhaave,1.0,1.0,1.0,90.0
+Bronchiectasis,1.0,1.0,1.0,117.0
+Bronchiolitis,1.0,1.0,1.0,36.0
+Bronchitis,1.0,1.0,1.0,581.0
+Bronchospasm / acute asthma exacerbation,1.0,1.0,1.0,388.0
+Chagas,1.0,1.0,1.0,142.0
+Chronic rhinosinusitis,0.8903225806451613,0.971830985915493,0.9292929292929293,284.0
+Cluster headache,1.0,1.0,1.0,205.0
+Croup,1.0,1.0,1.0,344.0
+Ebola,1.0,1.0,1.0,21.0
+Epiglottitis,1.0,1.0,1.0,598.0
+GERD,1.0,1.0,1.0,569.0
+Guillain-Barré syndrome,1.0,1.0,1.0,459.0
+HIV (initial infection),1.0,1.0,1.0,614.0
+Influenza,1.0,1.0,1.0,664.0
+Inguinal hernia,1.0,1.0,1.0,406.0
+Larygospasm,1.0,1.0,1.0,112.0
+Localized edema,1.0,1.0,1.0,609.0
+Myasthenia gravis,1.0,1.0,1.0,346.0
+Myocarditis,0.9956331877729258,1.0,0.9978118161925602,228.0
+PSVT,1.0,1.0,1.0,294.0
+Panic attack,1.0,1.0,1.0,229.0
+Pericarditis,1.0,0.9912280701754386,0.9955947136563876,114.0
+Pneumonia,1.0,1.0,1.0,606.0
+Pulmonary embolism,1.0,1.0,1.0,601.0
+SLE,1.0,1.0,1.0,264.0
+Sarcoidosis,1.0,1.0,1.0,437.0
+Scombroid food poisoning,1.0,1.0,1.0,449.0
+Spontaneous pneumothorax,1.0,1.0,1.0,156.0
+Spontaneous rib fracture,1.0,1.0,1.0,22.0
+Tuberculosis,1.0,1.0,1.0,365.0
+URTI,1.0,1.0,1.0,1463.0
+Viral pharyngitis,0.9980544747081712,0.9990262901655307,0.9985401459854014,1027.0
+Whooping cough,1.0,1.0,1.0,85.0
+accuracy,0.9973511459173097,0.9973511459173097,0.9973511459173097,0.9973511459173097
+macro avg,0.9961745705061029,0.9952065012934058,0.9955570476959892,17366.0
+weighted avg,0.9974515563884774,0.9973511459173097,0.9973253709256008,17366.0

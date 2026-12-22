@@ -1,0 +1,49 @@
+model,disease,precision,recall,f1,support
+decisiontree_baseline,pneumonia,1.0,0.9983498349834984,0.9991742361684558,606
+decisiontree_baseline,bronchiolitis,0.972972972972973,1.0,0.9863013698630136,36
+decisiontree_baseline,croup,1.0,0.9622093023255814,0.9807407407407407,344
+decisiontree_baseline,whooping cough,1.0,1.0,1.0,85
+decisiontree_baseline,epiglottitis,1.0,0.9765886287625418,0.988155668358714,598
+decisiontree_baseline,anaphylaxis,1.0,1.0,1.0,625
+decisiontree_engineered,pneumonia,1.0,0.9966996699669967,0.9983471074380166,606
+decisiontree_engineered,bronchiolitis,0.972972972972973,1.0,0.9863013698630136,36
+decisiontree_engineered,croup,1.0,0.9912790697674418,0.9956204379562044,344
+decisiontree_engineered,whooping cough,1.0,1.0,1.0,85
+decisiontree_engineered,epiglottitis,0.9982905982905983,0.9765886287625418,0.9873203719357565,598
+decisiontree_engineered,anaphylaxis,1.0,1.0,1.0,625
+linearsvc_baseline,pneumonia,1.0,1.0,1.0,606
+linearsvc_baseline,bronchiolitis,1.0,1.0,1.0,36
+linearsvc_baseline,croup,1.0,0.997093023255814,0.9985443959243085,344
+linearsvc_baseline,whooping cough,1.0,1.0,1.0,85
+linearsvc_baseline,epiglottitis,1.0,1.0,1.0,598
+linearsvc_baseline,anaphylaxis,1.0,1.0,1.0,625
+linearsvc_engineered,pneumonia,1.0,1.0,1.0,606
+linearsvc_engineered,bronchiolitis,1.0,1.0,1.0,36
+linearsvc_engineered,croup,1.0,1.0,1.0,344
+linearsvc_engineered,whooping cough,1.0,1.0,1.0,85
+linearsvc_engineered,epiglottitis,1.0,1.0,1.0,598
+linearsvc_engineered,anaphylaxis,1.0,1.0,1.0,625
+logisticregression_baseline,pneumonia,1.0,1.0,1.0,606
+logisticregression_baseline,bronchiolitis,1.0,1.0,1.0,36
+logisticregression_baseline,croup,0.9970760233918129,0.9912790697674418,0.9941690962099126,344
+logisticregression_baseline,whooping cough,1.0,1.0,1.0,85
+logisticregression_baseline,epiglottitis,1.0,1.0,1.0,598
+logisticregression_baseline,anaphylaxis,1.0,1.0,1.0,625
+logisticregression_engineered,pneumonia,1.0,1.0,1.0,606
+logisticregression_engineered,bronchiolitis,1.0,1.0,1.0,36
+logisticregression_engineered,croup,0.9970760233918129,0.9912790697674418,0.9941690962099126,344
+logisticregression_engineered,whooping cough,1.0,1.0,1.0,85
+logisticregression_engineered,epiglottitis,1.0,1.0,1.0,598
+logisticregression_engineered,anaphylaxis,1.0,1.0,1.0,625
+randomforest_baseline,pneumonia,1.0,1.0,1.0,606
+randomforest_baseline,bronchiolitis,1.0,1.0,1.0,36
+randomforest_baseline,croup,1.0,1.0,1.0,344
+randomforest_baseline,whooping cough,1.0,1.0,1.0,85
+randomforest_baseline,epiglottitis,1.0,1.0,1.0,598
+randomforest_baseline,anaphylaxis,1.0,1.0,1.0,625
+randomforest_engineered,pneumonia,1.0,1.0,1.0,606
+randomforest_engineered,bronchiolitis,1.0,1.0,1.0,36
+randomforest_engineered,croup,1.0,1.0,1.0,344
+randomforest_engineered,whooping cough,1.0,1.0,1.0,85
+randomforest_engineered,epiglottitis,1.0,1.0,1.0,598
+randomforest_engineered,anaphylaxis,1.0,1.0,1.0,625

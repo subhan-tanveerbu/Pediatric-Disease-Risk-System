@@ -1,0 +1,46 @@
+,precision,recall,f1-score,support
+Acute dystonic reactions,1.0,1.0,1.0,531.0
+Acute laryngitis,1.0,0.9943181818181818,0.9971509971509972,528.0
+Acute otitis media,1.0,1.0,1.0,564.0
+Acute rhinosinusitis,0.9489795918367347,0.8732394366197183,0.9095354523227384,213.0
+Allergic sinusitis,1.0,0.9974160206718347,0.9987063389391979,387.0
+Anaphylaxis,1.0,1.0,1.0,625.0
+Anemia,1.0,1.0,1.0,1123.0
+Atrial fibrillation,1.0,1.0,1.0,470.0
+Boerhaave,1.0,1.0,1.0,90.0
+Bronchiectasis,1.0,1.0,1.0,117.0
+Bronchiolitis,1.0,1.0,1.0,36.0
+Bronchitis,1.0,1.0,1.0,581.0
+Bronchospasm / acute asthma exacerbation,1.0,1.0,1.0,388.0
+Chagas,1.0,1.0,1.0,142.0
+Chronic rhinosinusitis,0.9102990033222591,0.9647887323943662,0.9367521367521368,284.0
+Cluster headache,1.0,1.0,1.0,205.0
+Croup,0.9970760233918129,0.9912790697674418,0.9941690962099126,344.0
+Ebola,1.0,1.0,1.0,21.0
+Epiglottitis,1.0,1.0,1.0,598.0
+GERD,1.0,1.0,1.0,569.0
+Guillain-Barré syndrome,1.0,1.0,1.0,459.0
+HIV (initial infection),1.0,1.0,1.0,614.0
+Influenza,1.0,1.0,1.0,664.0
+Inguinal hernia,1.0,1.0,1.0,406.0
+Larygospasm,0.9739130434782609,1.0,0.986784140969163,112.0
+Localized edema,1.0,1.0,1.0,609.0
+Myasthenia gravis,1.0,1.0,1.0,346.0
+Myocarditis,1.0,1.0,1.0,228.0
+PSVT,1.0,1.0,1.0,294.0
+Panic attack,1.0,1.0,1.0,229.0
+Pericarditis,1.0,1.0,1.0,114.0
+Pneumonia,1.0,1.0,1.0,606.0
+Pulmonary embolism,1.0,1.0,1.0,601.0
+SLE,1.0,1.0,1.0,264.0
+Sarcoidosis,1.0,1.0,1.0,437.0
+Scombroid food poisoning,1.0,1.0,1.0,449.0
+Spontaneous pneumothorax,1.0,1.0,1.0,156.0
+Spontaneous rib fracture,1.0,1.0,1.0,22.0
+Tuberculosis,1.0,1.0,1.0,365.0
+URTI,1.0,1.0,1.0,1463.0
+Viral pharyngitis,0.9970873786407767,1.0,0.9985415653864852,1027.0
+Whooping cough,1.0,1.0,1.0,85.0
+accuracy,0.9974663134861224,0.9974663134861224,0.9974663134861224,0.9974663134861224
+macro avg,0.9958894057302343,0.9957390819350368,0.9957533268507293,17366.0
+weighted avg,0.9975088518245521,0.9974663134861224,0.9974536403538076,17366.0

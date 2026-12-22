@@ -1,0 +1,9 @@
+model,feature_strategy,best_params,cv_high_risk_recall_mean,cv_high_risk_recall_std
+LogisticRegression,baseline,"{""classifier__C"": 1.0}",0.999427262285679,0.00018121932783551062
+DecisionTree,baseline,"{""classifier__max_depth"": 25, ""classifier__min_samples_leaf"": 5}",0.9874580117234917,0.0014053129988092518
+RandomForest,baseline,"{""classifier__max_depth"": null, ""classifier__max_features"": ""sqrt"", ""classifier__min_samples_leaf"": 3, ""classifier__n_estimators"": 100}",1.0,0.0
+LinearSVC,baseline,"{""classifier__C"": 0.1}",0.9999427098252649,0.00011458034947007255
+LogisticRegression,engineered,"{""classifier__C"": 1.0}",0.9994272786918001,0.00018114151532007164
+DecisionTree,engineered,"{""classifier__max_depth"": 25, ""classifier__min_samples_leaf"": 5}",0.9904359197944463,0.0009675304870575142
+RandomForest,engineered,"{""classifier__max_depth"": 20, ""classifier__max_features"": ""sqrt"", ""classifier__min_samples_leaf"": 3, ""classifier__n_estimators"": 200}",1.0,0.0
+LinearSVC,engineered,"{""classifier__C"": 0.1}",0.9999427098252649,0.00011458034947007255

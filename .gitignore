@@ -1,0 +1,52 @@
+__pycache__/
+*.py[c
+*.joblib
+.venv/
+venv/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+reports/figures/*
+reports/tables/*
+.streamlit/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs and cache
+*.log
+.cache/
+
+# Large ML artifacts
+*.joblib
+*.pkl
+*.h5
+*.pt
+*.pth
+
+# Dataset
+data/raw/
+data/processed/
+
+# OS
+.DS_Store
+Thumbs.db
